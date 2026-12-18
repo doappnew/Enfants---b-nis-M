@@ -46,7 +46,7 @@ export default function School() {
 
       <Block kicker="Organisation" title="Une administration claire à chaque niveau">
         <div className="grid gap-4 md:grid-cols-3">
-          {[[Landmark, 'Direction', "Pilote l'établissement, valide les bulletins et veille au bon fonctionnement de l'école."], [UserCog, 'Secrétariat', "Accueille les familles, examine les dossiers d'inscription, tient les listes de classes."], [Calculator, 'Bureau comptable', 'Facture, encaisse, délivre les reçus et suit la situation financière de chaque élève.']].map(([I, t, d]) => {
+          {[[Landmark, 'Direction', "Pilote l'établissement, valide les bulletins et veille au bon fonctionnement de l'école."], [UserCog, 'Secrétariat', "Accueille et assure les correspondances avec les familles, examine les dossiers d'inscription, tient les listes de classes."], [Calculator, 'Bureau comptable', 'Facture, encaisse, délivre les reçus et suit la situation financière de chaque élève.']].map(([I, t, d]) => {
             const Icon = I as typeof Landmark; return <Card key={t as string} className="card-lift"><span className="flex h-12 w-12 items-center justify-center rounded-xl bg-navy-800 text-gold-400"><Icon className="h-6 w-6" /></span><h3 className="mt-3 text-lg font-bold text-navy-800">{t as string}</h3><p className="mt-1 text-slate-600">{d as string}</p></Card>;
           })}
         </div>
