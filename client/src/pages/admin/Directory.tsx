@@ -90,7 +90,7 @@ export function SettingsHub() {
   const { schoolId } = useSchool(); const { can } = useAuth();
   const items: [string, string, string, ReactNode][] = [
     ['/admin/etablissements', 'Établissements', "Adresse, horaires, carte, présentation, documents exigés à l'inscription.", <School key="s" className="h-5 w-5" />],
-    ['/admin/frais', 'Barème des frais', 'Tarifs par niveau (Pi en phase de test).', <Wallet key="w" className="h-5 w-5" />],
+    ['/admin/frais', 'Barème des frais', 'Tarifs par niveau, en Pi.', <Wallet key="w" className="h-5 w-5" />],
     ['/admin/annees', 'Années et périodes', "Années scolaires, périodes d'évaluation, calcul des moyennes.", <ScrollText key="y" className="h-5 w-5" />],
   ];
   return (<>

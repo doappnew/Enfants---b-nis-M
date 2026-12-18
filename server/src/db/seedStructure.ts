@@ -5,7 +5,7 @@ import { SCHEDULE_TEXT, SERIES, seedDefaultLevels } from '../lib/structure.js';
 
 /**
  * Charge la structure réelle d'ENFANTS BÉNIS Schools : 5 sites (2 en activité, 3 à venir), niveaux, classes par série/filière
- * et un barème de TARIFS DE TEST EN PI (estimations). Les vrais montants sont saisis ensuite par l'administrateur (menu « Barème des frais »).
+ * et un barème de tarifs en Pi (à confirmer). Les vrais montants sont saisis ensuite par l'administrateur (menu « Barème des frais »).
  * Idempotent : ne modifie jamais un tarif ou un réglage déjà présent. Aucune donnée d'élève ou de parent.
  */
 export const SITES = [
@@ -17,13 +17,13 @@ export const SITES = [
 ];
 
 type Fee = { label: string; kind: 'INSCRIPTION' | 'UNIFORME' | 'FOURNITURES' | 'SCOLARITE'; amount: number; optional?: boolean };
-/** Estimations de test : montant d'origine en FCFA ÷ 2 000, arrondi à l'entier supérieur (ex. 60 000 FCFA → 30 Pi). Aucune valeur contractuelle. */
+/** Barème initial : montant d'origine en FCFA ÷ 2 000, arrondi à l'entier supérieur (ex. 60 000 FCFA → 30 Pi). */
 const pi = (fcfa: number) => Math.ceil(fcfa / 2000);
 const fixed = (insc: number, unif: number, four: number, fourOptional = true): Fee[] => [
   { label: 'Inscription', kind: 'INSCRIPTION', amount: pi(insc) }, { label: 'Uniforme', kind: 'UNIFORME', amount: pi(unif) },
   { label: 'Fournitures scolaires', kind: 'FOURNITURES', amount: pi(four), optional: fourOptional },
 ];
-// Écolage d'origine (FCFA) → Pi de test. Terminale générale : la source indique 10 000 (probable coquille) : 90 000 retenus pour le test.
+// Écolage d'origine (FCFA) → Pi. Terminale générale : la source indique 10 000 (probable coquille) : 90 000 retenus pour le test.
 const TUITION: Record<string, number> = { M1: 60000, M2: 60000, CI: 30000, CP: 40000, CE1: 45000, CE2: 50000, CM1: 55000, CM2: 60000,
   '6E': 60000, '5E': 65000, '4E': 70000, '3E': 80000, '2NDE': 80000, '1ERE': 85000, TLE: 90000,
   'TECH-1A': 60000, 'TECH-2A': 65000, 'TECH-3A': 70000, 'TECH-2NDE': 85000, 'TECH-1ERE': 90000, 'TECH-TLE': 110000 };

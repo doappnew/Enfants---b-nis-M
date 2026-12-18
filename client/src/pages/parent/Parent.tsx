@@ -189,7 +189,7 @@ function RegistrationFee({ studentId, appId }: { studentId: string; appId: strin
   return (
     <Card>
       <h3 className="mb-1 font-bold text-navy-800">Frais d'inscription</h3>
-      <p className="mb-3 text-sm text-slate-600">Réglez les frais d'inscription de votre enfant en Pi Network (phase de test : montants indicatifs, aucun argent réel). Le paiement se fait depuis le Pi Browser.</p>
+      <p className="mb-3 text-sm text-slate-600">Réglez les frais d'inscription de votre enfant en Pi Network. Le paiement se fait depuis le Pi Browser.</p>
       {err && <div className="mb-3"><Alert>{err}</Alert></div>}
       {!shown ? <Button variant="gold" busy={busy} onClick={open}>Payer les frais d'inscription</Button> : <ChildFinance childId={studentId} />}
     </Card>
@@ -303,7 +303,7 @@ function PiPayBox({ invoice, pi, onDone }: { invoice: FinInvoice; pi: PiInfo; on
   return (
     <div className="mt-3 rounded-xl bg-gold-50 p-3 ring-1 ring-gold-200" data-testid="pi-box">
       <p className="text-sm font-semibold text-navy-800">Payer en Pi</p>
-      <p className="mt-1 text-xs text-slate-600">{unitName() === 'Pi' ? 'Les tarifs sont exprimés directement en Pi (phase de test).' : `Taux fixé par l'école : 1 Pi = ${fmtMoney(pi.rateFcfa!)}.`} Le montant exact en Pi est confirmé avant la signature.</p>
+      <p className="mt-1 text-xs text-slate-600">{unitName() === 'Pi' ? 'Les tarifs sont exprimés directement en Pi.' : `Taux fixé par l'école : 1 Pi = ${fmtMoney(pi.rateFcfa!)}.`} Le montant exact en Pi est confirmé avant la signature.</p>
       <div className="mt-2 flex flex-wrap items-end gap-3">
         <Field label={`Montant à payer (${unitName()})`}><Input type="number" inputMode="numeric" min={1} max={invoice.outstanding} step={1} value={amount} onChange={(e) => setAmount(Number(e.target.value))} aria-label="Montant en FCFA" /></Field>
         <p className="pb-2 text-lg font-extrabold text-navy-800" data-testid="pi-amount">{valid ? fmtPi(piAmount(amount, pi.rateFcfa!)) : '—'}</p>

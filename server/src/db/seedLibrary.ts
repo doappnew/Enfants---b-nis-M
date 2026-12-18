@@ -10,13 +10,13 @@ const LABEL = (code: string) => (code === 'TLE' ? 'Tle' : code === '2NDE' ? '2nd
 export async function seedLibrary() {
   const rows = DEFAULT_LEVELS.filter((l) => l.order !== 'TECHNIQUE_PROFESSIONNEL').map((l) => ({
     schoolId: null, levelCode: l.code, kind: 'GUIDE', title: `Guide ${LABEL(l.code)} (exemple)`,
-    description: `Exemple de guide d'accompagnement pour ${l.name}. Prix indicatif pour tester le paiement en Pi : l'administrateur publiera les guides réels.`,
+    description: `Exemple de guide d'accompagnement pour ${l.name}. L'administrateur publiera les guides définitifs.`,
     price: PRICE(l.code), storageKey: `sample-${l.code}`, fileName: `guide-${l.code.toLowerCase()}-exemple.pdf`, sizeBytes: 2048,
   }));
   const have = new Set((await db.select({ k: schema.shopProducts.storageKey }).from(schema.shopProducts)).map((r) => r.k));
   const fresh = rows.filter((r) => !have.has(r.storageKey));
   if (fresh.length) await db.insert(schema.shopProducts).values(fresh);
-  // Phase de test : le paiement Pi est activé pour les établissements qui n'ont jamais été configurés (taux 1 = montants saisis directement en Pi).
+  // Le paiement Pi est activé pour les établissements qui n'ont jamais été configurés (taux 1 = montants saisis directement en Pi).
   if (config.accountingUnit === 'PI') await db.update(schema.schools).set({ piEnabled: true, piRateFcfa: 1 }).where(isNull(schema.schools.piRateFcfa));
   return [`Bibliothèque : ${fresh.length} guide(s) d'exemple ajouté(s).`];
 }

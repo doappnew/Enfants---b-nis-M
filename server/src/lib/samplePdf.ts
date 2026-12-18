@@ -10,8 +10,8 @@ export function samplePdf(title: string, levelName: string | null): Promise<Buff
     doc.fillColor('#e7b84a').fontSize(11).text('ENFANTS BÉNIS SCHOOLS — BIBLIOTHÈQUE', 56, 44);
     doc.fillColor('#ffffff').fontSize(24).text(title, 56, 64, { width: doc.page.width - 112 });
     doc.fillColor('#0b2a5b').fontSize(16).text(`Niveau : ${levelName ?? 'tous niveaux'}`, 56, 170);
-    doc.moveDown().fontSize(12).fillColor('#334155').text("Ceci est un document d'exemple, fourni pour tester l'achat et le paiement en Pi Network (phase de test). Le contenu réel sera publié par l'administration de l'école.");
-    doc.moveDown().text("Si vous lisez ce fichier, votre paiement de test a bien été confirmé et le téléchargement protégé fonctionne.");
+    doc.moveDown().fontSize(12).fillColor('#334155').text("Ceci est un document d'exemple, fourni en attendant la publication du guide définitif. Le contenu réel sera publié par l'administration de l'école.");
+    doc.moveDown().text("Si vous lisez ce fichier, votre paiement a bien été confirmé et le téléchargement protégé fonctionne.");
     doc.end();
   });
 }

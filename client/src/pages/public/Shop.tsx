@@ -38,7 +38,7 @@ export default function Library() {
                 ? <Link to="/parent/bibliotheque" className="inline-flex min-h-[40px] w-full items-center justify-center rounded-xl bg-gold-500 text-sm font-bold text-navy-900">Acheter</Link>
                 : <Link to="/connexion" className="inline-flex min-h-[40px] w-full items-center justify-center gap-1 rounded-xl bg-navy-800 text-sm font-bold text-white"><Lock className="h-4 w-4" />Se connecter</Link>} />)}</Shelf>))}
         </>}</Loadable>
-        <p className="mt-6 text-sm text-slate-500">Les achats se font depuis l'espace parent, pour un enfant inscrit ou en cours d'inscription : le catalogue correspond alors à son niveau. Paiement en Pi Network (phase de test) depuis le Pi Browser.</p>
+        <p className="mt-6 text-sm text-slate-500">Les achats se font depuis l'espace parent, pour un enfant inscrit ou en cours d'inscription : le catalogue correspond alors à son niveau. Paiement en Pi Network depuis le Pi Browser.</p>
       </Block>
     </>
   );

@@ -119,7 +119,7 @@ export function PiSettings({ schoolId }: { schoolId: string }) {
       <p className="mb-3 text-sm text-slate-600">Le parent voit le montant en Pi calculé avec le taux ci-dessous, fixé par l'établissement (à faire valider par la direction et la comptabilité). Les paiements sont <b>réels</b> (Pi Mainnet).{d && !d.apiKeyConfigured && d.surface !== 'backoffice' && <span className="text-amber-700"> — clé API Pi non configurée sur le serveur</span>}.</p>
       {err && <div className="mb-2"><Alert>{err}</Alert></div>}{ok && <div className="mb-2"><Alert kind="success">{ok}</Alert></div>}
       <Loadable loading={st.loading} error={st.error} retry={st.reload}>{d && <form onSubmit={save} className="flex flex-wrap items-end gap-3" key={`${d.enabled}-${d.rateFcfa}`}>
-        {d.unit === 'PI' ? <p className="max-w-sm text-sm text-slate-600">Phase de test : les tarifs sont saisis directement en Pi, aucun taux n'est utilisé.</p> : <Field label="1 Pi vaut (FCFA)"><Input name="rate" type="number" min={1} step={1} defaultValue={d.rateFcfa ?? ''} disabled={!edit} /></Field>}
+        {d.unit === 'PI' ? <p className="max-w-sm text-sm text-slate-600">Les tarifs sont saisis directement en Pi, aucun taux n'est utilisé.</p> : <Field label="1 Pi vaut (FCFA)"><Input name="rate" type="number" min={1} step={1} defaultValue={d.rateFcfa ?? ''} disabled={!edit} /></Field>}
         <label className="flex min-h-[44px] items-center gap-2 text-sm"><input type="checkbox" name="enabled" defaultChecked={d.enabled} disabled={!edit} className="h-5 w-5" />Activer le paiement en Pi</label>
         {edit ? <Button type="submit">Enregistrer</Button> : <span className="text-xs text-slate-500">Réservé à la direction.</span>}
       </form>}</Loadable></Card>

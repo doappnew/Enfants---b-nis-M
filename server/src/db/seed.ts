@@ -9,7 +9,7 @@ import { seedLibrary } from './seedLibrary.js';
 export async function seed() {
   await db.insert(schema.permissions).values(Object.entries(PERMISSIONS).map(([code, label]) => ({ code, label }))).onConflictDoNothing();
 
-  // Écoles, niveaux, classes et tarifs de test : voir seedStructure.ts (modifiables ensuite par l'administrateur).
+  // Écoles, niveaux, classes et tarifs initiaux : voir seedStructure.ts (modifiables ensuite par l'administrateur).
   for (const line of await seedStructure()) console.log(line);
   for (const line of await seedLibrary()) console.log(line);
 

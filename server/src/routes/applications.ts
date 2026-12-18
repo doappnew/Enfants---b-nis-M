@@ -133,7 +133,7 @@ applicationsRouter.patch('/mine/:id', ah(async (req, res) => {
   res.json({ application: u });
 }));
 
-/** Frais d'inscription : crée (une seule fois) la facture du dossier, payable en Pi comme toute facture. Montant = tarif « Inscription » du niveau, sinon 1 (test). */
+/** Frais d'inscription : crée (une seule fois) la facture du dossier, payable en Pi comme toute facture. Montant = tarif « Inscription » du niveau, sinon 1. */
 applicationsRouter.post('/mine/:id/fee-invoice', ah(async (req, res) => {
   const a = await ownApplication(req.user!.id, req.params.id, req.user);
   if (a.status === 'REFUSE') throw forbidden('Cette demande a été refusée.');
@@ -149,7 +149,7 @@ applicationsRouter.post('/mine/:id/fee-invoice', ah(async (req, res) => {
     const [school] = await tx.select().from(schema.schools).where(eq(schema.schools.id, a.schoolId));
     const [year] = await tx.select().from(schema.schoolYears).where(eq(schema.schoolYears.id, a.schoolYearId));
     const [inv] = await tx.insert(schema.invoices).values({ accountId: acc.id, schoolId: a.schoolId, schoolYearId: a.schoolYearId, source: 'DOSSIER', createdBy: req.user!.id, notes: "Frais d'inscription (dossier)" }).returning();
-    await tx.insert(schema.invoiceItems).values({ invoiceId: inv.id, label: fee?.label ?? "Frais d'inscription (test)", kind: 'INSCRIPTION', amount });
+    await tx.insert(schema.invoiceItems).values({ invoiceId: inv.id, label: fee?.label ?? "Frais d'inscription", kind: 'INSCRIPTION', amount });
     const number = await nextNumber(tx, `invoice:${a.schoolId}:${a.schoolYearId}`, `FA-${school.code}-${year.label}`);
     await tx.update(schema.invoices).set({ number, status: 'EMISE', total: amount, issuedAt: new Date(), issuedBy: req.user!.id }).where(eq(schema.invoices.id, inv.id));
     await post(tx, { accountId: acc.id, invoiceId: inv.id, kind: 'DEBIT', amount, externalId: `invoice:${inv.id}`, userId: req.user!.id, metadata: { number, application: a.id } });

@@ -589,7 +589,7 @@ export const shopProducts = pgTable('shop_products', {
   kind: varchar('kind', { length: 20 }).notNull().default('COURS'),
   title: text('title').notNull(),
   description: text('description'),
-  price: integer('price').notNull(), // dans l'unité comptable de l'application (Pi en phase de test, FCFA ensuite)
+  price: integer('price').notNull(), // dans l'unité comptable de l'application (Pi ou FCFA)
   active: boolean('active').notNull().default(true),
   storageKey: text('storage_key').notNull(),
   fileName: text('file_name').notNull(),

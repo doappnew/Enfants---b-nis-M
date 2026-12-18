@@ -35,7 +35,7 @@ export async function api<T = any>(path: string, opts: Opts = {}): Promise<T> {
 export const errMsg = (e: unknown) => (e instanceof Error ? e.message : t('err.generic'));
 export const fmtDate = (d?: string | null) => (d ? new Date(d).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' }) : '—');
 
-/** Unité des montants (FCFA, ou PI pendant la phase de test où les tarifs sont saisis directement en Pi). Renseignée au démarrage depuis /public/config. */
+/** Unité des montants (FCFA, ou PI lorsque les tarifs sont saisis directement en Pi). Renseignée au démarrage depuis /public/config. */
 let UNIT: 'FCFA' | 'PI' = 'FCFA';
 export const setUnit = (u: 'FCFA' | 'PI') => { UNIT = u; };
 export const unitName = () => (UNIT === 'PI' ? 'Pi' : 'FCFA');

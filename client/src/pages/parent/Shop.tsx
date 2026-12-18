@@ -26,7 +26,7 @@ export function ParentLibrary() {
   };
   return (
     <>
-      <PageTitle title="Bibliothèque" sub="Cours et guides du niveau de votre enfant. Achetez, réglez en Pi (phase de test), puis téléchargez." />
+      <PageTitle title="Bibliothèque" sub="Cours et guides du niveau de votre enfant. Achetez, réglez en Pi, puis téléchargez." />
       {err && <div className="mb-4"><Alert>{err}</Alert></div>}
       {done && <div className="mb-4"><Alert kind="success">Commande enregistrée. <Link className="font-bold underline" to="/parent/enfants">Payer la facture</Link> pour débloquer le téléchargement.</Alert></div>}
       <Loadable loading={kids.loading} error={kids.error} retry={kids.reload}>

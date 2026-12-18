@@ -52,7 +52,7 @@ export function FeeTable({ fees, filter }: { fees: FeeRow[]; filter?: (f: FeeRow
           </tbody>
         </table>
       </div>
-      {unitName() === 'Pi' && <p className="mt-2 text-xs text-slate-500">Phase de test : montants indicatifs exprimés en Pi. La direction publie les montants définitifs.</p>}
+      {unitName() === 'Pi' && <p className="mt-2 text-xs text-slate-500">Montants exprimés en Pi.</p>}
     </div>
   );
 }
