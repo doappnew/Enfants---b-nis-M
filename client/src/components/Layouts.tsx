@@ -37,7 +37,7 @@ export function PublicLayout() {
       <main className="flex-1 pb-14 md:pb-0"><Outlet /></main>
       <footer className="bg-navy-900 pb-24 pt-10 text-sm text-navy-200 md:pb-10">
         <div className="mx-auto grid max-w-6xl gap-8 px-4 md:grid-cols-3">
-          <div><Logo light /><p className="mt-3 max-w-xs">Apprendre · Grandir · Réussir. Du maternel au secondaire, technique et professionnel.</p></div>
+          <div><Logo light /><p className="mt-3 max-w-xs">Apprendre-Grandir et Réussir, de la MATERNELLE aux cours PRIMAIRE, SECONDAIRE d'enseignement général, technique et professionnel.</p></div>
           <ul className="grid grid-cols-2 gap-2">{links.map(([h, l]) => <li key={h}><Link className="hover:text-white" to={h}>{l}</Link></li>)}<li><Link className="hover:text-white" to="/connexion">Connexion</Link></li></ul>
           <p>© {new Date().getFullYear()} ENFANTS BÉNIS Schools — Bénin<br /><Link className="underline" to="/confidentialite">Politique de confidentialité</Link> · <Link className="underline" to="/conditions">Conditions</Link></p>
         </div>
