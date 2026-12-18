@@ -2,7 +2,7 @@ import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import request from 'supertest';
 import { and, eq } from 'drizzle-orm';
 import { db, schema } from '../src/db/index.js';
-import { app, closeDb, resetDb } from './helpers.js';
+import { app, closeDb, login, makeUser, resetDb } from './helpers.js';
 import { seedStructure, SITES } from '../src/db/seedStructure.js';
 import { fmtMoney, setAccountingUnit } from '../src/lib/money.js';
 
@@ -52,5 +52,16 @@ describe('structure réelle et tarifs de test en Pi', () => {
   });
   it('unité Pi : les montants s\'affichent en Pi, FCFA par défaut', () => {
     expect(fmtMoney(1250000)).toBe('1 250 000 FCFA'); setAccountingUnit('PI'); expect(fmtMoney(30)).toBe('30 Pi'); expect(fmtMoney(-5)).toBe('-5 Pi'); setAccountingUnit('FCFA');
+  });
+  it('la liste des classes suit l\'ordre des niveaux (maternelle, primaire, secondaire, technique)', async () => {
+    const [zak] = await db.select().from(schema.schools).where(eq(schema.schools.code, 'ZAK'));
+    await makeUser('SUPER_ADMIN', 'ordre@example.com', null);
+    const ag = await login('ordre@example.com');
+    const cls = (await ag.get(`/api/structure/classes?schoolId=${zak.id}`)).body.classes as { name: string; levelId: string }[];
+    const lv = (await ag.get(`/api/structure/levels?schoolId=${zak.id}`)).body.levels as { id: string; code: string }[];
+    const pos = new Map(lv.map((l, i) => [l.id, i]));
+    const seq = cls.map((c) => pos.get(c.levelId)!);
+    expect(seq).toEqual([...seq].sort((a, b) => a - b));
+    expect(lv.slice(0, 9).map((l) => l.code)).toEqual(['M1', 'M2', 'CI', 'CP', 'CE1', 'CE2', 'CM1', 'CM2', '6E']);
   });
 });

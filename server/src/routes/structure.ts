@@ -105,7 +105,8 @@ structureRouter.get('/classes', ah(async (req, res) => {
     mainTeacherId: schema.classes.mainTeacherId,
     order: sql<string>`(select l."order" from levels l where l.id = classes.level_id)`,
     headcount: sql<number>`(select count(*)::int from enrollments e where e.class_id = classes.id and e.status in ('ACTIVE','REDOUBLEMENT'))`,
-  }).from(schema.classes).where(and(...conds)).orderBy(asc(schema.classes.name));
+  }).from(schema.classes).where(and(...conds))
+    .orderBy(sql`(select l.position from levels l where l.id = classes.level_id)`, asc(schema.classes.name)); // ordre pédagogique : maternelle, primaire, secondaire, technique…
   res.json({ classes: staff ? rows : rows.map(({ headcount, mainTeacherId, ...r }) => r) });
 }));
 structureRouter.post('/classes', requirePerm('structure.manage'), ah(async (req, res) => {
