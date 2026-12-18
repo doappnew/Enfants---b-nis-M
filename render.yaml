@@ -1,11 +1,11 @@
 # Deux services depuis le même dépôt. Les secrets (sync: false) se saisissent dans le tableau de bord Render.
 services:
   - type: web
-    name: enfants-benis-pi
+    name: enfants-benis-mainnet
     runtime: node
     plan: free
     region: frankfurt
-    branch: deploy-render
+    branch: main
     buildCommand: cd client && npm ci && npm run build && cd ../server && npm ci --include=dev && npm run build
     startCommand: cd server && node dist/src/db/migrate.js && npm start
     healthCheckPath: /api/ready
@@ -21,11 +21,11 @@ services:
       - { key: PI_API_KEY, sync: false }
       - { key: PI_VALIDATION_KEY, sync: false }
   - type: web
-    name: enfants-benis-admin
+    name: enfants-benis-mainnet-admin
     runtime: node
     plan: free
     region: frankfurt
-    branch: deploy-render
+    branch: main
     buildCommand: cd client && npm ci && npm run build && cd ../server && npm ci --include=dev && npm run build
     startCommand: cd server && npm start
     healthCheckPath: /api/ready
