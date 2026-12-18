@@ -5,7 +5,7 @@ import { runMigrations } from './db/migrate.js';
 
 // Créer / mettre à jour les tables au démarrage si RUN_MIGRATIONS=true (une seule surface à la fois).
 if (process.env.RUN_MIGRATIONS === 'true') { await runMigrations(); console.log('Migrations appliquées.'); }
-// RUN_SEED=true : structure de l'école + Super administrateur (SEED_ADMIN_EMAIL / SEED_ADMIN_PASSWORD). Idempotent ; à retirer ensuite.
+// RUN_SEED=true : structure de l'école + Super administrateur (SEED_ADMIN_PI_USERNAME). Idempotent ; à retirer ensuite.
 if (process.env.RUN_SEED === 'true') { const { seed } = await import('./db/seed.js'); await seed(); }
 
 const app = createApp();

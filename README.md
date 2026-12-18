@@ -30,12 +30,12 @@ npm run install:all
 cp server/.env.example server/.env      # puis renseigner DATABASE_URL et JWT_SECRET
 createdb enfants_benis
 npm run db:migrate                       # applique les migrations
-SEED_ADMIN_PASSWORD='un-mot-de-passe-solide1' npm run db:seed   # catalogue de permissions + 1er établissement + Super administrateur
+SEED_ADMIN_PI_USERNAME='NomPiAdmin' npm run db:seed   # catalogue de permissions + 1er établissement + Super administrateur
 npm run dev:server                       # API sur http://localhost:4000
 npm run dev:client                       # application sur http://localhost:5173
 ```
 
-Se connecter avec `SEED_ADMIN_EMAIL` / `SEED_ADMIN_PASSWORD`, **changer ce mot de passe**, puis :
+Se connecter avec Pi (compte indiqué dans `SEED_ADMIN_PI_USERNAME`), puis :
 1. *Établissements* : compléter nom, adresse, coordonnées GPS, textes de la vitrine, documents obligatoires.
 2. *Années scolaires* : créer l'année en cours.
 3. *Classes et niveaux* : créer les classes (les niveaux standards sont préconfigurés).

@@ -21,7 +21,7 @@ Le serveur refuse de démarrer en production sans `PI_API_KEY` (sauf back-office
 ```
 cd server && npm ci && npm run build
 npx tsx src/db/migrate.ts        # ou: node dist/db/migrate.js
-npm run db:seed                  # première fois seulement : super administrateur + structure (SEED_ADMIN_EMAIL / SEED_ADMIN_PASSWORD)
+npm run db:seed                  # première fois seulement : super administrateur + structure (SEED_ADMIN_PI_USERNAME)
 npm start
 cd ../client && npm ci && npm run build   # servir dist/ derrière HTTPS
 ```
