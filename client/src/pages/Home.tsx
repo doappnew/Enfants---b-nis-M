@@ -22,7 +22,7 @@ export default function Home() {
           <div className="rise max-w-xl text-center lg:text-left">
             <p className="inline-flex items-center gap-1.5 rounded-full bg-black/25 px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-gold-400 ring-1 ring-white/20 backdrop-blur sm:text-xs">Inscriptions ouvertes · Rentrée mi-septembre</p>
             <h1 className="mt-3 text-[1.75rem] font-extrabold leading-tight drop-shadow-lg sm:text-4xl lg:text-5xl">Apprendre, <span className="text-gold-400">grandir</span>, réussir<span className="text-gold-400">.</span></h1>
-            <p className="mt-2 text-sm text-navy-50 drop-shadow sm:text-base">Le Complexe scolaire <b className="text-white">Enfants Bénis</b> accompagne vos enfants de la maternelle au secondaire, du technique au métier.</p>
+            <p className="mt-2 text-sm text-navy-50 drop-shadow sm:text-base">Le Complexe scolaire <b className="text-white">Enfants Bénis</b> accompagne vos enfants de la maternelle au secondaire, du technique au métier, avec un enseignement bilingue (français–anglais) dès la maternelle.</p>
             <div className="mt-4 flex items-center justify-center gap-2 lg:justify-start">
               <Link to="/admission" className="flex-1 lg:flex-none"><Button variant="gold" size="sm" className="w-full whitespace-nowrap shadow-lg shadow-black/30">Inscrire mon enfant</Button></Link>
               <Link to="/enseignements" className="flex-1 lg:flex-none"><Button variant="ghost" size="sm" className="w-full whitespace-nowrap">Découvrir les parcours</Button></Link>

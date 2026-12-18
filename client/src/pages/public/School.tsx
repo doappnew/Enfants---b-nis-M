@@ -15,7 +15,7 @@ export default function School() {
       <Block title="Notre établissement">
         <div className="grid gap-6 md:grid-cols-3">
           <Card className="md:col-span-2">
-            <p className="whitespace-pre-line text-slate-700">{main?.vitrine.history || "Le Complexe scolaire Enfants Bénis accompagne les élèves de la maternelle aux cours primaire, secondaire d'enseignement général ou technique et professionnel. Il compte aujourd'hui deux sites en activité et prépare l'ouverture de trois autres."}</p>
+            <p className="whitespace-pre-line text-slate-700">{main?.vitrine.history || "Le Complexe scolaire Enfants Bénis accompagne les élèves de la maternelle aux cours primaire, secondaire d'enseignement général ou technique et professionnel. L'école forme en anglais, c'est-à-dire en bilingue (français–anglais), dès la maternelle. Il compte aujourd'hui deux sites en activité et prépare l'ouverture de trois autres."}</p>
             {main?.vitrine.infrastructure && <><h3 className="mb-2 mt-5 font-bold text-navy-800">Infrastructures</h3><p className="whitespace-pre-line text-slate-700">{main.vitrine.infrastructure}</p></>}
             <div className="mt-5 flex flex-wrap gap-2">{ORDERS.map((o) => <Link key={o.slug} to={`/enseignements/${o.slug}`} className="rounded-full bg-navy-50 px-3 py-1.5 text-sm font-semibold text-navy-800 hover:bg-gold-100">{o.title}</Link>)}</div>
           </Card>
