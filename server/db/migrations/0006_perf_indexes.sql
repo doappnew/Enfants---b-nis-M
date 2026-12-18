@@ -1,0 +1,28 @@
+-- Index sur les clés étrangères les plus sollicitées (listes, filtres par établissement/année, jointures du grand livre).
+CREATE INDEX IF NOT EXISTS "idx_invoice_items_invoice" ON "invoice_items" ("invoice_id");
+CREATE INDEX IF NOT EXISTS "idx_invoices_year" ON "invoices" ("school_id", "school_year_id", "status");
+CREATE INDEX IF NOT EXISTS "idx_ledger_invoice" ON "payment_transactions" ("invoice_id");
+CREATE INDEX IF NOT EXISTS "idx_ledger_account" ON "payment_transactions" ("account_id");
+CREATE INDEX IF NOT EXISTS "idx_ledger_payment" ON "payment_transactions" ("payment_id");
+CREATE INDEX IF NOT EXISTS "idx_payments_student" ON "payments" ("student_id");
+CREATE INDEX IF NOT EXISTS "idx_discounts_invoice" ON "discounts" ("invoice_id");
+CREATE INDEX IF NOT EXISTS "idx_moratoriums_invoice" ON "moratoriums" ("invoice_id");
+CREATE INDEX IF NOT EXISTS "idx_plans_invoice" ON "payment_plans" ("invoice_id");
+CREATE INDEX IF NOT EXISTS "idx_grades_enrollment" ON "grades" ("enrollment_id");
+CREATE INDEX IF NOT EXISTS "idx_assessments_cs" ON "assessments" ("class_subject_id");
+CREATE INDEX IF NOT EXISTS "idx_attendance_school_date" ON "attendance" ("school_id", "date");
+CREATE INDEX IF NOT EXISTS "idx_enrollments_year" ON "enrollments" ("school_id", "school_year_id", "status");
+CREATE INDEX IF NOT EXISTS "idx_classes_year" ON "classes" ("school_year_id", "level_id");
+CREATE INDEX IF NOT EXISTS "idx_class_subjects_teacher" ON "class_subjects" ("teacher_id");
+CREATE INDEX IF NOT EXISTS "idx_fees_year" ON "fees" ("school_id", "school_year_id", "level_id");
+CREATE INDEX IF NOT EXISTS "idx_applications_school_status" ON "applications" ("school_id", "status");
+CREATE INDEX IF NOT EXISTS "idx_applications_parent" ON "applications" ("parent_id");
+CREATE INDEX IF NOT EXISTS "idx_documents_application" ON "documents" ("application_id");
+CREATE INDEX IF NOT EXISTS "idx_documents_student" ON "documents" ("owner_student_id");
+CREATE INDEX IF NOT EXISTS "idx_audit_created" ON "audit_logs" ("created_at" DESC);
+CREATE INDEX IF NOT EXISTS "idx_audit_user" ON "audit_logs" ("user_id");
+CREATE INDEX IF NOT EXISTS "idx_media_school" ON "media" ("school_id", "created_at" DESC);
+CREATE INDEX IF NOT EXISTS "idx_pi_intents_user_status" ON "pi_payment_intents" ("user_id", "status");
+CREATE INDEX IF NOT EXISTS "idx_reset_tokens_user" ON "password_reset_tokens" ("user_id");
+CREATE INDEX IF NOT EXISTS "idx_announcements_school" ON "announcements" ("school_id");
+CREATE INDEX IF NOT EXISTS "idx_user_schools_school" ON "user_schools" ("school_id");

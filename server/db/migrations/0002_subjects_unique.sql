@@ -1,0 +1,1 @@
+CREATE UNIQUE INDEX "subjects_school_name_unique" ON "subjects" USING btree ("school_id",lower("name"));

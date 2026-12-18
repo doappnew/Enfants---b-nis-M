@@ -1,0 +1,1 @@
+ALTER TABLE "media" ADD COLUMN IF NOT EXISTS "category" varchar(30) DEFAULT 'AUTRE' NOT NULL;

@@ -1,0 +1,40 @@
+# Deux services depuis le même dépôt. Les secrets (sync: false) se saisissent dans le tableau de bord Render.
+services:
+  - type: web
+    name: enfants-benis-pi
+    runtime: node
+    plan: free
+    region: frankfurt
+    branch: deploy-render
+    buildCommand: cd client && npm ci && npm run build && cd ../server && npm ci --include=dev && npm run build
+    startCommand: cd server && node dist/src/db/migrate.js && npm start
+    healthCheckPath: /api/ready
+    envVars:
+      - { key: NODE_VERSION, value: "22" }
+      - { key: NPM_CONFIG_INCLUDE, value: dev }
+      - { key: NODE_ENV, value: production }
+      - { key: APP_SURFACE, value: pi }
+      - { key: ACCOUNTING_UNIT, value: PI }
+      - { key: DATABASE_URL, sync: false }
+      - { key: JWT_SECRET, generateValue: true }
+      - { key: CLIENT_ORIGINS, sync: false }
+      - { key: PI_API_KEY, sync: false }
+      - { key: PI_VALIDATION_KEY, sync: false }
+  - type: web
+    name: enfants-benis-admin
+    runtime: node
+    plan: free
+    region: frankfurt
+    branch: deploy-render
+    buildCommand: cd client && npm ci && npm run build && cd ../server && npm ci --include=dev && npm run build
+    startCommand: cd server && npm start
+    healthCheckPath: /api/ready
+    envVars:
+      - { key: NODE_VERSION, value: "22" }
+      - { key: NPM_CONFIG_INCLUDE, value: dev }
+      - { key: NODE_ENV, value: production }
+      - { key: APP_SURFACE, value: backoffice }
+      - { key: ACCOUNTING_UNIT, value: PI }
+      - { key: DATABASE_URL, sync: false }
+      - { key: JWT_SECRET, generateValue: true }
+      - { key: CLIENT_ORIGINS, sync: false }

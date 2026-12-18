@@ -1,0 +1,29 @@
+name: CI
+on: [push, pull_request]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16
+        env: { POSTGRES_HOST_AUTH_METHOD: trust }
+        ports: ['5433:5432']
+        options: >-
+          --health-cmd "pg_isready -U postgres" --health-interval 5s --health-timeout 5s --health-retries 10
+    env:
+      TEST_DATABASE_URL: postgres://postgres@localhost:5433/enfants_benis_test
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: PGHOST=localhost PGPORT=5433 PGUSER=postgres createdb enfants_benis_test
+      - name: Serveur
+        working-directory: server
+        run: npm ci && npx tsc --noEmit && npm test
+      - name: Client
+        working-directory: client
+        run: npm ci && npx tsc --noEmit && npm run build
+      - name: Audit des dépendances (vulnérabilités élevées)
+        working-directory: server
+        continue-on-error: true  # exceljs (écriture seule) embarque unzipper : voir docs/DEPLOIEMENT.md
+        run: npm audit --omit=dev --audit-level=high

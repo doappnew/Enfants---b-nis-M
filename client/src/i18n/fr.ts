@@ -1,0 +1,25 @@
+/** Dictionnaire français. Pour l'anglais : créer en.ts avec les mêmes clés et l'enregistrer dans i18n/index.ts. */
+export const fr = {
+  'app.name': 'ENFANTS BÉNIS Schools',
+  'nav.home': 'Accueil', 'nav.about': "L'école", 'nav.levels': 'Enseignements', 'nav.news': 'Actualités',
+  'nav.contact': 'Contact', 'nav.login': 'Connexion', 'nav.register': "S'inscrire", 'nav.parentSpace': 'Espace parent',
+  'nav.logout': 'Se déconnecter', 'nav.admin': 'Administration',
+  'common.save': 'Enregistrer', 'common.cancel': 'Annuler', 'common.loading': 'Chargement…', 'common.retry': 'Réessayer',
+  'common.add': 'Ajouter', 'common.back': 'Retour', 'common.search': 'Rechercher', 'common.none': 'Aucun élément pour le moment.',
+  'common.yes': 'Oui', 'common.no': 'Non', 'common.actions': 'Actions', 'common.status': 'Statut',
+  'auth.email': 'Adresse e-mail', 'auth.password': 'Mot de passe', 'auth.firstName': 'Prénom', 'auth.lastName': 'Nom',
+  'auth.phone': 'Téléphone', 'auth.forgot': 'Mot de passe oublié ?', 'auth.loginTitle': 'Connexion',
+  'auth.registerTitle': 'Créer mon compte parent', 'auth.passwordHint': '8 caractères minimum, avec au moins une lettre et un chiffre.',
+  'err.network': "Impossible de joindre le serveur. Vérifiez votre connexion Internet, puis réessayez.",
+  'err.generic': 'Une erreur est survenue. Veuillez réessayer.',
+  'err.forbidden': "Vous n'avez pas accès à cette page.",
+  'role.SUPER_ADMIN': 'Super administrateur', 'role.DIRECTEUR': 'Directeur', 'role.ADMINISTRATEUR': 'Administrateur',
+  'role.COMPTABLE': 'Comptable', 'role.SECRETAIRE': 'Secrétaire', 'role.CENSEUR': 'Censeur', 'role.SURVEILLANT': 'Surveillant', 'role.DELEGUE_PARENTS': "Délégué des parents", 'role.ENSEIGNANT': 'Enseignant', 'role.PARENT': 'Parent', 'role.ELEVE': 'Élève',
+  'order.MATERNEL': 'Maternel', 'order.PRIMAIRE': 'Primaire', 'order.SECONDAIRE_GENERAL': 'Secondaire général', 'order.TECHNIQUE_PROFESSIONNEL': 'Technique et professionnel',
+  'status.BROUILLON': 'Brouillon', 'status.EN_ATTENTE': 'En attente', 'status.EN_COURS_EXAMEN': "En cours d'examen",
+  'status.DOCUMENTS_REQUIS': 'Documents complémentaires demandés', 'status.ACCEPTE': 'Accepté', 'status.REFUSE': 'Refusé',
+  'status.FINALISEE': 'Inscription finalisée',
+  'status.EMISE': 'Émise', 'status.PARTIELLE': 'Partiellement payée', 'status.PAYEE': 'Payée', 'status.ANNULEE': 'Annulée', 'status.CONFIRME': 'Confirmé', 'status.REMBOURSE': 'Annulé', 'status.RETARD': 'En retard',
+  'student.PROSPECT': 'Pas encore inscrit', 'student.ACTIF': 'Inscrit', 'student.TRANSFERE': 'Transféré', 'student.ARCHIVE': 'Archivé',
+} as const;
+export type Key = keyof typeof fr;

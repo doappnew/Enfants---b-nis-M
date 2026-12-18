@@ -1,0 +1,44 @@
+@import "tailwindcss";
+
+@theme {
+  --color-navy-50: #eef3fb;
+  --color-navy-100: #d8e3f5;
+  --color-navy-200: #aec5e8;
+  --color-navy-500: #1f4f9c;
+  --color-navy-600: #153f82;
+  --color-navy-700: #0f3169;
+  --color-navy-800: #0b2a5b;
+  --color-navy-900: #071c40;
+  --color-gold-100: #fbf1d4;
+  --color-gold-400: #efc866;
+  --color-gold-500: #e7b94a;
+  --color-gold-600: #c99a2b;
+  --color-success-50: #e8f6ef;
+  --color-success-500: #1f9d63;
+  --color-success-700: #167348;
+  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body { @apply bg-slate-50 text-slate-800 antialiased; font-size: 16px; line-height: 1.55; }
+:focus-visible { outline: 3px solid var(--color-gold-500); outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+
+@keyframes rise { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+.rise { animation: rise .4s ease-out both; }
+
+/* Sensation « application » : barre d'onglets, zones sûres, cartes vivantes */
+.safe-bottom { padding-bottom: max(env(safe-area-inset-bottom), 0px); }
+.tabbar { box-shadow: 0 -8px 24px -12px rgb(11 42 91 / .25); }
+.card-lift { transition: transform .2s ease, box-shadow .2s ease; }
+.card-lift:hover { transform: translateY(-3px); box-shadow: 0 14px 30px -14px rgb(11 42 91 / .35); }
+.hero-bg { background: radial-gradient(1200px 500px at 85% -10%, rgb(231 185 74 / .22), transparent 60%), linear-gradient(160deg, #071c40 0%, #0b2a5b 55%, #153f82 100%); }
+.dots { background-image: radial-gradient(rgb(255 255 255 / .12) 1.5px, transparent 1.5px); background-size: 22px 22px; }
+@keyframes floaty { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
+.floaty { animation: floaty 5s ease-in-out infinite; }
+
+/* Diaporama de l'accueil : fondu sur le bord gauche (sous le texte) et zoom lent sur la photo affichée */
+.fade-left { -webkit-mask-image: none; mask-image: none; }
+@media (min-width: 1024px) { .fade-left { -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 38%); mask-image: linear-gradient(to right, transparent 0%, #000 38%); } }
+@keyframes kenburns { from { transform: scale(1); } to { transform: scale(1.07); } }
+.kenburns { animation: kenburns 9s ease-out both; }
