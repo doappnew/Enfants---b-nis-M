@@ -13,7 +13,7 @@ export function Book({ p, action }: { p: ShopProduct; action?: ReactNode }) {
       <div className={`relative flex aspect-[3/4] flex-col justify-between overflow-hidden rounded-r-xl rounded-l-sm bg-gradient-to-br p-3 text-white shadow-lg shadow-slate-400/40 ${TONE[p.order ?? ''] ?? 'from-gold-600 to-gold-400'}`}>
         <span className="absolute inset-y-0 left-0 w-2.5 bg-black/25" aria-hidden />
         <span className="ml-2 text-[10px] font-bold uppercase tracking-widest text-white/80">{kindLabel(p.kind)}</span>
-        <div className="ml-2"><BookOpen className="mb-1 h-6 w-6 text-white/70" /><p className="text-base font-extrabold leading-tight">{p.title.replace(/ \(exemple\)$/i, '')}</p>{/exemple\)$/i.test(p.title) && <p className="mt-1 text-[10px] font-semibold uppercase tracking-wide text-white/75">Exemple</p>}</div>
+        <div className="ml-2"><BookOpen className="mb-1 h-6 w-6 text-white/70" /><p className="text-base font-extrabold leading-tight">{p.title.replace(/ \(exemple\)$/i, '')}</p></div>
         <span className="ml-2 inline-block self-start rounded-full bg-white/95 px-2.5 py-0.5 text-sm font-extrabold text-navy-800">{fmtMoney(p.price)}</span>
       </div>
       {p.description && <p className="mt-2 line-clamp-2 text-xs text-slate-500">{p.description}</p>}

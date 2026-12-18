@@ -49,7 +49,7 @@ export const KIND_LABEL: Record<string, string> = { INSCRIPTION: 'Inscription', 
 export const KIND_ORDER = ['INSCRIPTION', 'SCOLARITE', 'UNIFORME', 'FOURNITURES'];
 
 export const STEPS = [
-  { title: 'Créer son compte', text: "Le parent se connecte (compte Pi dans Pi Browser, ou e-mail) et renseigne son profil." },
+  { title: 'Créer son compte', text: "Le parent se connecte avec son compte Pi, dans le Pi Browser, et renseigne son profil." },
   { title: 'Ajouter son enfant', text: "Identité de l'enfant, date de naissance et lien de parenté, une seule fois." },
   { title: 'Déposer la demande', text: "Choix de l'établissement, de l'année et du niveau, puis envoi des pièces justificatives." },
   { title: 'Validation par l\'école', text: "Le secrétariat examine le dossier, demande au besoin un complément, puis accepte l'inscription." },
