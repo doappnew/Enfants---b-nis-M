@@ -83,7 +83,7 @@ describe('audit automatique des routes', () => {
 
 describe('en-têtes et configuration', () => {
   it('en-têtes de sécurité, pas de fuite de technologie ni de trace', async () => {
-    const r = await request(app).get('/api/public/schools');
+    const r = await request(app).get('/api/public/config');
     expect(r.headers['x-powered-by']).toBeUndefined(); expect(r.headers['x-content-type-options']).toBe('nosniff'); expect(r.headers['strict-transport-security']).toBeDefined();
     expect(r.headers['content-security-policy']).toBeUndefined(); expect(r.headers['cross-origin-opener-policy']).toBeUndefined(); expect(r.headers['cross-origin-resource-policy']).toBeUndefined(); // volontaire : voir app.ts
     const e = await request(app).post('/api/auth/login').set('Content-Type', 'application/json').send('{"email": ');

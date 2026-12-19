@@ -4,6 +4,7 @@ import { sql } from 'drizzle-orm';
 import { createApp } from '../src/app.js';
 import { db, pool, schema } from '../src/db/index.js';
 import { runMigrations } from '../src/db/migrate.js';
+import { signToken } from '../src/middleware/auth.js';
 import { seedDefaultLevels } from '../src/lib/structure.js';
 
 export const app = createApp();
@@ -60,4 +61,13 @@ export async function makeEnrolledStudent(opts: { schoolId: string; yearId: stri
   await db.insert(schema.parentStudents).values({ parentId: p.id, studentId: s.id });
   const [e] = await db.insert(schema.enrollments).values({ schoolId: opts.schoolId, studentId: s.id, schoolYearId: opts.yearId, classId: opts.classId }).returning();
   return { student: s, enrollment: e };
+}
+
+/** Un visiteur connecté (parent), sans passer par la route de connexion (limitée) : rien n'est lisible sans connexion. */
+export async function viewer() {
+  const email = `viewer-${Date.now()}-${Math.floor(Math.random() * 1e6)}@example.com`;
+  const u = await makeUser('PARENT', email, null);
+  const [sess] = await db.insert(schema.sessions).values({ userId: u.id, expiresAt: new Date(Date.now() + 3600_000) }).returning();
+  const token = signToken(u.id, sess.id);
+  return { get: (path: string) => request(app).get(path).set('Authorization', `Bearer ${token}`) };
 }

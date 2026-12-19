@@ -1,6 +1,6 @@
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { seedLibrary } from '../src/db/seedLibrary.js';
-import { closeDb, login, makeClass, makeEnrolledStudent, makeSchool, makeUser, resetDb } from './helpers.js';
+import { closeDb, login, makeClass, makeEnrolledStudent, makeSchool, makeUser, resetDb, viewer } from './helpers.js';
 
 type Agent = Awaited<ReturnType<typeof login>>;
 let A: Awaited<ReturnType<typeof makeSchool>>;
@@ -38,7 +38,7 @@ describe('boutique pédagogique', () => {
     expect(b.status).toBe(201); ciId = b.body.product.id;
   });
   it('catalogue public sans fichier ; catalogue parent filtré par niveau de l\'enfant', async () => {
-    const pubr = await (await import('./helpers.js')).api().get('/api/public/shop');
+    const pubr = await (await viewer()).get('/api/public/shop');
     expect(pubr.body.products).toHaveLength(2); expect(JSON.stringify(pubr.body)).not.toMatch(/storage|fileName/);
     const c = await p1.get(`/api/shop/catalog?studentId=${sAna}`);
     expect(c.body.products.map((p: { id: string }) => p.id)).toEqual([cm2Id]);

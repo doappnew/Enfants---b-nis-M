@@ -4,7 +4,7 @@ import ExcelJS from 'exceljs';
 import fs from 'node:fs';
 import { eq } from 'drizzle-orm';
 import { db, schema } from '../src/db/index.js';
-import { app, closeDb, login, makeClass, makeEnrolledStudent, makeSchool, makeTeacher, makeUser, resetDb } from './helpers.js';
+import { app, closeDb, login, makeClass, makeEnrolledStudent, makeSchool, makeTeacher, makeUser, resetDb, viewer } from './helpers.js';
 import { cell } from '../src/routes/exports.js';
 
 type Agent = Awaited<ReturnType<typeof login>>;
@@ -128,16 +128,17 @@ describe('galerie et protection des mineurs', () => {
   });
   it('cycle de vie : privé → autorisation attestée → public → retrait automatique', async () => {
     const r = await up(sec, { caption: 'Fête de l\'école' }); expect(r.status).toBe(201); mid = r.body.media.id;
+    const v = await viewer();
     expect((await request(app).get(`/api/public/gallery/${mid}/file`)).status).toBe(404); // privé
-    expect((await request(app).get('/api/public/gallery')).body.media).toHaveLength(0);
+    expect((await v.get('/api/public/gallery')).body.media).toHaveLength(0);
     expect((await sec.get(`/api/content/media/${mid}/file`)).status).toBe(200);
     expect((await dirB.get(`/api/content/media/${mid}/file`)).status).toBe(404);
     expect((await sec.patch(`/api/content/media/${mid}`).send({ publicVisible: true })).status).toBe(400);
     expect((await sec.patch(`/api/content/media/${mid}`).send({ consentVerified: true, publicVisible: true })).status).toBe(200);
     const pub = await request(app).get(`/api/public/gallery/${mid}/file`).buffer(true).parse(bin);
     expect(pub.status).toBe(200); expect(pub.headers['content-type']).toBe('image/png'); expect(pub.headers['x-content-type-options']).toBe('nosniff'); expect((pub.body as Buffer).equals(PNG)).toBe(true);
-    const list = (await request(app).get('/api/public/gallery?school=ABO')).body.media; expect(list).toHaveLength(1); expect(JSON.stringify(list)).not.toMatch(/storage|uploadedBy|consent/);
-    expect((await request(app).get('/api/public/gallery?school=COT')).body.media).toHaveLength(0);
+    const list = (await v.get('/api/public/gallery?school=ABO')).body.media; expect(list).toHaveLength(1); expect(JSON.stringify(list)).not.toMatch(/storage|uploadedBy|consent/);
+    expect((await v.get('/api/public/gallery?school=COT')).body.media).toHaveLength(0);
     // retirer l'autorisation retire aussitôt la publication
     const r2 = await sec.patch(`/api/content/media/${mid}`).send({ consentVerified: false }); expect(r2.body.media.publicVisible).toBe(false);
     expect((await request(app).get(`/api/public/gallery/${mid}/file`)).status).toBe(404);

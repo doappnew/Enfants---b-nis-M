@@ -2,7 +2,7 @@ import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import request from 'supertest';
 import { and, eq } from 'drizzle-orm';
 import { db, schema } from '../src/db/index.js';
-import { app, closeDb, login, makeUser, resetDb } from './helpers.js';
+import { app, closeDb, login, makeUser, resetDb, viewer } from './helpers.js';
 import { seedStructure, SITES } from '../src/db/seedStructure.js';
 import { fmtMoney, setAccountingUnit } from '../src/lib/money.js';
 
@@ -46,7 +46,7 @@ describe('structure réelle et tarifs de test en Pi', () => {
     expect((await db.select().from(schema.fees).where(eq(schema.fees.id, f.id)))[0].amount).toBe(99);
   });
   it('le site public ne montre que les écoles actives, avec leurs horaires', async () => {
-    const list = (await request(app).get('/api/public/schools')).body.schools as { name: string; vitrine: { hours?: string } }[];
+    const list = (await (await viewer()).get('/api/public/schools')).body.schools as { name: string; vitrine: { hours?: string } }[];
     expect(list.map((s) => s.name).sort()).toEqual(['ENFANTS BÉNIS de Agondokpoé', 'ENFANTS BÉNIS de Za-kpota']);
     expect(list[0].vitrine.hours).toMatch(/7h00 – 12h00/); expect(list[0].vitrine.hours).toMatch(/8h30 – 11h30/);
   });

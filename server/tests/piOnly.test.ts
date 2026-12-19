@@ -88,3 +88,13 @@ describe('Fonctions et missions', () => {
     expect((await sur.get(`/api/directory/parents?schoolId=${A.school.id}`)).status).toBe(200);
   });
 });
+
+describe('accès réservé aux personnes connectées', () => {
+  it('sans connexion Pi : aucune donnée publique, seule la configuration reste ouverte', async () => {
+    for (const p of ['/api/public/schools', '/api/public/fees', '/api/public/announcements', '/api/public/upcoming', '/api/public/shop', '/api/public/gallery']) {
+      expect((await request(app).get(p)).status, p).toBe(401);
+    }
+    expect((await request(app).get('/api/public/config')).status).toBe(200);
+    expect((await request(app).get('/api/health')).status).toBe(200);
+  });
+});

@@ -1,7 +1,7 @@
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { eq } from 'drizzle-orm';
 import { db, schema } from '../src/db/index.js';
-import { api, closeDb, login, makeClass, makeSchool, makeUser, resetDb } from './helpers.js';
+import { api, closeDb, login, makeClass, makeSchool, makeUser, resetDb, viewer } from './helpers.js';
 
 let A: Awaited<ReturnType<typeof makeSchool>>, B: Awaited<ReturnType<typeof makeSchool>>;
 let clsA: Awaited<ReturnType<typeof makeClass>>, clsB: Awaited<ReturnType<typeof makeClass>>;
@@ -197,10 +197,11 @@ describe('documents', () => {
 
 describe('API publique', () => {
   it('n\'expose aucune donnée personnelle', async () => {
-    const r = await api().get('/api/public/schools');
+    const v = await viewer(); // visiteur connecté : rien n'est lisible sans connexion
+    const r = await v.get('/api/public/schools');
     expect(r.status).toBe(200);
     expect(JSON.stringify(r.body)).not.toMatch(/Kossou|@example\.com/);
-    const o = await api().get(`/api/public/schools/${A.school.id}/enrollment-options`);
+    const o = await v.get(`/api/public/schools/${A.school.id}/enrollment-options`);
     expect(o.body.levels.length).toBeGreaterThan(10);
   });
 });

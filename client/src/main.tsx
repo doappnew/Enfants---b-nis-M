@@ -1,11 +1,12 @@
 import { StrictMode, useEffect } from 'react';
 import { createRoot } from 'react-dom/client';
-import { BrowserRouter, Navigate, Route, Routes, useLocation } from 'react-router-dom';
+import { BrowserRouter, Link, Navigate, Outlet, Route, Routes, useLocation } from 'react-router-dom';
 import './index.css';
 import { AuthProvider, SPACE_HOME, useAuth } from './lib/auth';
 import { SchoolProvider } from './lib/school';
 import { AdminLayout, ParentLayout, PublicLayout, TeacherLayout } from './components/Layouts';
 import { Spinner, Alert } from './components/ui';
+import { Logo } from './components/Logo';
 import Home from './pages/Home';
 import School from './pages/public/School';
 import { LevelDetail, LevelsIndex } from './pages/public/Levels';
@@ -53,6 +54,22 @@ function Perm({ perm, children }: { perm: string; children: React.ReactNode }) {
   const { can } = useAuth();
   return can(perm) ? <>{children}</> : <div className="p-4"><Alert>{t('err.forbidden')}</Alert></div>;
 }
+/** Sans connexion Pi, aucune page de l'application n'est accessible : on revient à la page de bienvenue. */
+function Gate({ children }: { children: React.ReactNode }) {
+  const { me, loading } = useAuth();
+  if (loading) return <Spinner />;
+  if (!me) return <Navigate to="/connexion" replace />;
+  return <>{children}</>;
+}
+/** Pages légales : seules pages lisibles sans connexion (exigées par le Developer Portal), sans menu de l'application. */
+function LegalLayout() {
+  return (
+    <div className="min-h-screen bg-white">
+      <div className="border-b border-slate-200 bg-white px-4 py-3"><span className="mx-auto flex max-w-3xl items-center justify-between"><Logo compact /><Link to="/connexion" className="text-sm font-semibold text-navy-800 underline">Retour à la connexion</Link></span></div>
+      <Outlet />
+    </div>
+  );
+}
 const P = (perm: string, el: React.ReactNode) => <Perm perm={perm}>{el}</Perm>;
 
 function AdminIndex() {
@@ -66,7 +83,12 @@ const mount = () => createRoot(document.getElementById('root')!).render(
       <AuthProvider>
         <ScrollManager />
         <Routes>
-          <Route element={<PublicLayout />}>
+          <Route path="connexion" element={<Login />} />
+          <Route element={<LegalLayout />}>
+            <Route path="confidentialite" element={<Privacy />} />
+            <Route path="conditions" element={<Terms />} />
+          </Route>
+          <Route element={<Gate><PublicLayout /></Gate>}>
             <Route index element={<Home />} />
             <Route path="ecole" element={<School />} />
             <Route path="enseignements" element={<LevelsIndex />} />
@@ -75,12 +97,9 @@ const mount = () => createRoot(document.getElementById('root')!).render(
             <Route path="vie-scolaire" element={<Life />} />
             <Route path="bibliotheque" element={<Shop />} />
             <Route path="contact" element={<Contact />} />
-            <Route path="connexion" element={<Login />} />
             <Route path="inscription" element={<Navigate to="/connexion" replace />} />
             <Route path="mot-de-passe-oublie" element={<Navigate to="/connexion" replace />} />
             <Route path="reinitialiser" element={<Navigate to="/connexion" replace />} />
-            <Route path="confidentialite" element={<Privacy />} />
-            <Route path="conditions" element={<Terms />} />
           </Route>
           <Route path="parent" element={<Guard space="parent"><ParentLayout /></Guard>}>
             <Route index element={<ParentHome />} />

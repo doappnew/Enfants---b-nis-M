@@ -25,10 +25,9 @@ export function Login() {
   const { me, refresh } = useAuth(); const nav = useNavigate(); const cfg = usePublicConfig();
   const [err, setErr] = useState(''); const [piBusy, setPiBusy] = useState(false);
   if (me) return <Navigate to="/" replace />;
-  if (!cfg) return <Frame title={t('auth.loginTitle')}><p className="text-sm text-slate-500">Chargement…</p></Frame>;
   const piLogin = async () => {
     setErr(''); setPiBusy(true);
-    try { const accessToken = await piAuthenticate(cfg); const r = await api<{ sessionToken?: string }>('/auth/pi', { body: { accessToken } }); setSessionToken(r.sessionToken ?? null); await refresh(); nav('/'); }
+    try { if (!cfg) throw new Error('Chargement en cours, réessayez dans un instant.'); const accessToken = await piAuthenticate(cfg); const r = await api<{ sessionToken?: string }>('/auth/pi', { body: { accessToken } }); setSessionToken(r.sessionToken ?? null); await refresh(); nav('/'); }
     catch (x) {
       // Diagnostic (sans jeton) : aide à distinguer un refus du SDK Pi d'une erreur serveur.
       const raw = x instanceof Error ? x.message : typeof x === 'object' ? JSON.stringify(x).slice(0, 160) : String(x);
@@ -36,13 +35,21 @@ export function Login() {
     } finally { setPiBusy(false); }
   };
   return (
-    <Frame title={t('auth.loginTitle')}>
-      <div className="space-y-4">
-        {err && <Alert>{err}</Alert>}
-        <Button type="button" busy={piBusy} variant="gold" className="w-full" onClick={piLogin}>Se connecter avec Pi</Button>
-        <p className="text-xs text-slate-500">La connexion se fait uniquement avec votre compte Pi, dans le Pi Browser : parents, enseignants et administration. Seuls votre identifiant Pi et le nom que vous indiquerez sont utilisés. En vous connectant, vous acceptez la <Link className="underline" to="/confidentialite">politique de confidentialité</Link> et les <Link className="underline" to="/conditions">conditions d'utilisation</Link>.</p>
+    <div className="relative isolate flex min-h-screen items-center justify-center overflow-hidden px-4 py-8">
+      <img src="/brand/slides/s2.webp" alt="" aria-hidden className="kenburns absolute inset-0 -z-10 h-full w-full object-cover" />
+      <div className="absolute inset-0 -z-10 bg-gradient-to-b from-navy-900/85 via-navy-900/70 to-navy-900/90" aria-hidden />
+      <div className="w-full max-w-md text-center">
+        <div className="mx-auto mb-6 inline-flex rounded-2xl bg-white/95 px-4 py-2 shadow-lg backdrop-blur"><Logo /></div>
+        <h1 className="text-3xl font-extrabold text-white drop-shadow">Bienvenue</h1>
+        <p className="mt-3 text-sm text-navy-50 drop-shadow sm:text-base">Apprendre-Grandir et Réussir, de la MATERNELLE aux cours PRIMAIRE, SECONDAIRE d'enseignement général, technique et professionnel.</p>
+        <p className="mt-1 text-sm font-semibold text-gold-400 drop-shadow">Enseignement bilingue (français–anglais) dès la maternelle.</p>
+        <Card className="rise mt-6 !p-6 text-left shadow-xl">
+          {err && <div className="mb-3"><Alert>{err}</Alert></div>}
+          <Button type="button" busy={piBusy || !cfg} variant="gold" className="w-full" onClick={piLogin}>Se connecter avec Pi</Button>
+          <p className="mt-3 text-xs text-slate-500">L'accès à l'application se fait uniquement avec votre compte Pi, dans le Pi Browser. Seuls votre identifiant Pi et le nom que vous indiquerez sont utilisés. En vous connectant, vous acceptez la <Link to="/confidentialite" className="underline">politique de confidentialité</Link> et les <Link to="/conditions" className="underline">conditions d'utilisation</Link>.</p>
+        </Card>
       </div>
-    </Frame>
+    </div>
   );
 }
 

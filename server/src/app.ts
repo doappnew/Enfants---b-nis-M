@@ -57,6 +57,9 @@ export function createApp() {
   // Vérification de propriété du domaine exigée par le Developer Portal de Pi (contenu fourni par le portail).
   app.get('/validation-key.txt', (_req, res) => (config.pi.validationKey ? res.type('text/plain').send(config.pi.validationKey) : res.status(404).end()));
   app.use('/api/auth', authRouter);
+  // Sans connexion Pi, aucune donnée de l'application n'est lisible : seuls la configuration (affichage du bouton Pi)
+  // et les fichiers images servis directement aux balises <img> restent ouverts.
+  app.use('/api/public', (req, res, next) => (req.path === '/config' || /\/file$/.test(req.path) ? next() : authenticate(req, res, next)));
   app.use('/api/public/gallery', publicGalleryRouter);
   app.use('/api/public/shop', publicShopRouter);
   app.use('/api/public', publicRouter);
