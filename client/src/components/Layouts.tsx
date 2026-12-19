@@ -6,6 +6,7 @@ import { SPACE_HOME, useAuth } from '../lib/auth';
 import { t } from '../i18n';
 import { Button } from './ui';
 import { UserBell, useHideOnScroll } from './Chrome';
+import { LangSwitch } from './LangSwitch';
 
 /** Site public : en-tête sur ordinateur, barre d'onglets en bas sur téléphone. */
 export function PublicLayout() {
@@ -27,6 +28,7 @@ export function PublicLayout() {
             {links.map(([h, l]) => <NavLink key={h} to={h} className={({ isActive }) => `border-b-2 py-1 font-semibold transition ${isActive ? 'border-gold-500 text-navy-800' : 'border-transparent text-slate-600 hover:text-navy-700'}`}>{l}</NavLink>)}
           </nav>
           <div className="flex items-center gap-2">
+            <LangSwitch />
             {me ? <><UserBell /><Link to={dest} className="hidden lg:block"><Button size="sm">{isStaff ? t('nav.admin') : t('nav.parentSpace')}</Button></Link></> : <>
               <Link to="/connexion" className="hidden font-semibold text-navy-800 sm:block">{t('nav.login')}</Link>
               <Link to="/connexion" className="rounded-full bg-navy-800 px-3 py-1.5 text-xs font-bold text-white sm:hidden">{t('nav.login')}</Link>

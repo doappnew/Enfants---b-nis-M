@@ -1,4 +1,4 @@
-import { StrictMode, useEffect } from 'react';
+import { Fragment, StrictMode, useEffect } from 'react';
 import { createRoot } from 'react-dom/client';
 import { BrowserRouter, Link, Navigate, Outlet, Route, Routes, useLocation } from 'react-router-dom';
 import './index.css';
@@ -29,7 +29,8 @@ import { Network } from './pages/admin/Admin';
 import { Broadcast, Gallery } from './pages/admin/Content';
 import { CalendarPanel } from './components/Pedago';
 import { PageTitle } from './components/ui';
-import { t } from './i18n';
+import { t, useLang } from './i18n';
+import { LangSwitch } from './components/LangSwitch';
 
 /** Remonte en haut à chaque changement de page et gère les ancres (#paiement, #galerie…). */
 function ScrollManager() {
@@ -65,10 +66,15 @@ function Gate({ children }: { children: React.ReactNode }) {
 function LegalLayout() {
   return (
     <div className="min-h-screen bg-white">
-      <div className="border-b border-slate-200 bg-white px-4 py-3"><span className="mx-auto flex max-w-3xl items-center justify-between"><Logo compact /><Link to="/connexion" className="text-sm font-semibold text-navy-800 underline">Retour à la connexion</Link></span></div>
+      <div className="border-b border-slate-200 bg-white px-4 py-3"><span className="mx-auto flex max-w-3xl items-center justify-between"><Logo compact /><Link to="/connexion" className="text-sm font-semibold text-navy-800 underline">{t('legal.back')}</Link><LangSwitch /></span></div>
       <Outlet />
     </div>
   );
+}
+/** Quand la langue change, les pages sont recréées pour afficher les nouveaux textes. */
+function Localized({ children }: { children: React.ReactNode }) {
+  const lang = useLang();
+  return <Fragment key={lang}>{children}</Fragment>;
 }
 const P = (perm: string, el: React.ReactNode) => <Perm perm={perm}>{el}</Perm>;
 
@@ -82,7 +88,7 @@ const mount = () => createRoot(document.getElementById('root')!).render(
     <BrowserRouter>
       <AuthProvider>
         <ScrollManager />
-        <Routes>
+        <Localized><Routes>
           <Route path="connexion" element={<Login />} />
           <Route element={<LegalLayout />}>
             <Route path="confidentialite" element={<Privacy />} />
@@ -153,7 +159,7 @@ const mount = () => createRoot(document.getElementById('root')!).render(
             <Route path="audit" element={P('audit.read', <Audit />)} />
           </Route>
           <Route path="*" element={<Navigate to="/" replace />} />
-        </Routes>
+        </Routes></Localized>
       </AuthProvider>
     </BrowserRouter>
   </StrictMode>,

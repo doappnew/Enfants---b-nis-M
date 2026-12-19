@@ -4,7 +4,8 @@ import { api, errMsg, setSessionToken } from '../lib/api';
 import { useAuth } from '../lib/auth';
 import { Alert, Button, Card, Field, Input } from '../components/ui';
 import { Logo } from '../components/Logo';
-import { t } from '../i18n';
+import { t, useLang } from '../i18n';
+import { LangSwitch } from '../components/LangSwitch';
 import { piAuthenticate, usePublicConfig } from '../lib/pi';
 
 function Frame({ title, children }: { title: string; children: React.ReactNode }) {
@@ -22,12 +23,12 @@ function Frame({ title, children }: { title: string; children: React.ReactNode }
 const home = (role: string) => (['PARENT', 'ELEVE'].includes(role) ? '/parent' : role === 'ENSEIGNANT' ? '/enseignant' : '/admin');
 
 export function Login() {
-  const { me, refresh } = useAuth(); const nav = useNavigate(); const cfg = usePublicConfig();
+  useLang(); const { me, refresh } = useAuth(); const nav = useNavigate(); const cfg = usePublicConfig();
   const [err, setErr] = useState(''); const [piBusy, setPiBusy] = useState(false);
   if (me) return <Navigate to="/" replace />;
   const piLogin = async () => {
     setErr(''); setPiBusy(true);
-    try { if (!cfg) throw new Error('Chargement en cours, réessayez dans un instant.'); const accessToken = await piAuthenticate(cfg); const r = await api<{ sessionToken?: string }>('/auth/pi', { body: { accessToken } }); setSessionToken(r.sessionToken ?? null); await refresh(); nav('/'); }
+    try { if (!cfg) throw new Error(t('welcome.wait')); const accessToken = await piAuthenticate(cfg); const r = await api<{ sessionToken?: string }>('/auth/pi', { body: { accessToken } }); setSessionToken(r.sessionToken ?? null); await refresh(); nav('/'); }
     catch (x) {
       // Diagnostic (sans jeton) : aide à distinguer un refus du SDK Pi d'une erreur serveur.
       const raw = x instanceof Error ? x.message : typeof x === 'object' ? JSON.stringify(x).slice(0, 160) : String(x);
@@ -38,15 +39,16 @@ export function Login() {
     <div className="relative isolate flex min-h-screen items-center justify-center overflow-hidden px-4 py-8">
       <img src="/brand/slides/s2.webp" alt="" aria-hidden className="kenburns absolute inset-0 -z-10 h-full w-full object-cover" />
       <div className="absolute inset-0 -z-10 bg-gradient-to-b from-navy-900/85 via-navy-900/70 to-navy-900/90" aria-hidden />
+      <div className="absolute right-4 top-4"><LangSwitch light /></div>
       <div className="w-full max-w-md text-center">
         <div className="mx-auto mb-6 inline-flex rounded-2xl bg-white/95 px-4 py-2 shadow-lg backdrop-blur"><Logo /></div>
-        <h1 className="text-3xl font-extrabold text-white drop-shadow">Bienvenue</h1>
-        <p className="mt-3 text-sm text-navy-50 drop-shadow sm:text-base">Apprendre-Grandir et Réussir, de la MATERNELLE aux cours PRIMAIRE, SECONDAIRE d'enseignement général, technique et professionnel.</p>
-        <p className="mt-1 text-sm font-semibold text-gold-400 drop-shadow">Enseignement bilingue (français–anglais) dès la maternelle.</p>
+        <h1 className="text-3xl font-extrabold text-white drop-shadow">{t('welcome.title')}</h1>
+        <p className="mt-3 text-sm text-navy-50 drop-shadow sm:text-base">{t('welcome.tagline')}</p>
+        <p className="mt-1 text-sm font-semibold text-gold-400 drop-shadow">{t('welcome.bilingual')}</p>
         <Card className="rise mt-6 !p-6 text-left shadow-xl">
           {err && <div className="mb-3"><Alert>{err}</Alert></div>}
-          <Button type="button" busy={piBusy || !cfg} variant="gold" className="w-full" onClick={piLogin}>Se connecter avec Pi</Button>
-          <p className="mt-3 text-xs text-slate-500">L'accès à l'application se fait uniquement avec votre compte Pi, dans le Pi Browser. Seuls votre identifiant Pi et le nom que vous indiquerez sont utilisés. En vous connectant, vous acceptez la <Link to="/confidentialite" className="underline">politique de confidentialité</Link> et les <Link to="/conditions" className="underline">conditions d'utilisation</Link>.</p>
+          <Button type="button" busy={piBusy || !cfg} variant="gold" className="w-full" onClick={piLogin}>{t('welcome.pi')}</Button>
+          <p className="mt-3 text-xs text-slate-500">{t('welcome.note')} <Link to="/confidentialite" className="underline">{t('welcome.privacy')}</Link> {t('welcome.and')} <Link to="/conditions" className="underline">{t('welcome.terms')}</Link>.</p>
         </Card>
       </div>
     </div>

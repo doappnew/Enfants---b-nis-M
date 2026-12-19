@@ -20,6 +20,15 @@ export const fr = {
   'status.DOCUMENTS_REQUIS': 'Documents complémentaires demandés', 'status.ACCEPTE': 'Accepté', 'status.REFUSE': 'Refusé',
   'status.FINALISEE': 'Inscription finalisée',
   'status.EMISE': 'Émise', 'status.PARTIELLE': 'Partiellement payée', 'status.PAYEE': 'Payée', 'status.ANNULEE': 'Annulée', 'status.CONFIRME': 'Confirmé', 'status.REMBOURSE': 'Annulé', 'status.RETARD': 'En retard',
+  'welcome.title': 'Bienvenue',
+  'welcome.tagline': "Apprendre-Grandir et Réussir, de la MATERNELLE aux cours PRIMAIRE, SECONDAIRE d'enseignement général, technique et professionnel.",
+  'welcome.bilingual': 'Enseignement bilingue (français–anglais) dès la maternelle.',
+  'welcome.pi': 'Se connecter avec Pi',
+  'welcome.note': "L'accès à l'application se fait uniquement avec votre compte Pi, dans le Pi Browser. Seuls votre identifiant Pi et le nom que vous indiquerez sont utilisés. En vous connectant, vous acceptez la",
+  'welcome.privacy': 'politique de confidentialité', 'welcome.and': 'et les', 'welcome.terms': "conditions d'utilisation",
+  'welcome.wait': 'Chargement en cours, réessayez dans un instant.',
+  'legal.back': 'Retour à la connexion',
+  'lang.label': 'Langue',
   'student.PROSPECT': 'Pas encore inscrit', 'student.ACTIF': 'Inscrit', 'student.TRANSFERE': 'Transféré', 'student.ARCHIVE': 'Archivé',
 } as const;
 export type Key = keyof typeof fr;
